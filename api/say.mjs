@@ -22,7 +22,7 @@ export default async function handler(req, res) {
     if (mine.length >= PER_MINUTE || spent >= PER_DAY) return fail(429, "Coach needs a breather");
     mine.push(now); seen.set(ip, mine); spent++;
     try { audio = await speak(text, LANGS[b.lang].code, VOICES[b.kind][b.lang]); }
-    catch (e) { console.error("say failed", e.statusCode || e.name); return fail(502, "Voice unavailable"); }
+    catch (e) { console.error("say failed", e.statusCode || e.name); return fail(502, !process.env.SARVAM_API_KEY?.trim() ? "Voice key missing" : e.statusCode == 403 ? "Voice key refused" : "Voice unavailable"); }
     if (cache.size > 300) cache.delete(cache.keys().next().value);
     cache.set(key, audio);
   }
