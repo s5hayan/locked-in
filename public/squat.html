@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Locked-In: squat check</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#1a1016"><meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Jersey+10&display=swap"><link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--bg);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}#v,#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}#ov{image-rendering:pixelated}
+#cam{position:fixed;inset:0;background:#120b10;overflow:hidden}#cam .say{font-size:min(12vw,64px);width:max-content;max-width:88%;left:50%;translate:-50% 0;top:max(16px,env(safe-area-inset-top));text-align:center}
+#cam .say.long{font-size:min(6.4vw,40px)}
+#num{position:absolute;left:calc(16px + var(--l));bottom:calc(84px + var(--b));font:400 min(38vw,44vh,260px)/.8 'Jersey 10',sans-serif;color:var(--gold);text-shadow:4px 4px 0 var(--dark)}
+#half{position:absolute;left:calc(22px + var(--l));bottom:calc(64px + var(--b));font-weight:700;font-size:18px;text-shadow:0 0 6px #000,0 0 2px #000}
+#bar{position:absolute;right:calc(16px + var(--r));top:24%;bottom:40%;width:26px;background:#0009;outline:3px solid var(--dark)}#fill{position:absolute;left:0;right:0;top:0;height:0;background:var(--hot)}#bar.ok #fill{background:var(--teal)}#goal{position:absolute;left:-8px;right:-8px;top:80%;height:4px;background:var(--gold)}#goal span{position:absolute;right:42px;top:-12px;font-weight:700;color:var(--gold);white-space:nowrap;text-shadow:0 0 5px #000}
+#coach{position:absolute;right:calc(52px + var(--r));bottom:calc(70px + var(--b));width:min(34vw,38vh,190px);aspect-ratio:1;image-rendering:pixelated}
+#foot{position:absolute;left:calc(16px + var(--l));right:calc(16px + var(--r));bottom:calc(12px + var(--b));display:flex;gap:8px;align-items:center}#foot .btn{flex:1;min-height:46px}
+#start,#done{position:fixed;inset:0;overflow:auto;background:var(--bg);display:flex;overscroll-behavior:contain;z-index:2}#start[hidden],#done[hidden]{display:none}#start>div,#done>div{width:min(420px,100%);margin:auto;padding:14px 20px calc(16px + var(--b))}
+h1{font-size:44px;margin:8px 0}#start canvas{display:block;margin:0 auto;width:min(200px,24vh);height:min(200px,24vh);image-rendering:pixelated}ol{padding-left:20px;margin:10px 0 16px;line-height:1.6}.pickrow{display:flex;gap:8px;margin:0 0 10px}.pickrow .btn{flex:1;min-height:46px}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid #ffffff22}
+#go{position:sticky;bottom:calc(10px + var(--b));z-index:1}
+@media(orientation:landscape) and (max-height:500px){#coach{right:calc(150px + var(--r))}#hero{display:none!important}#start>div{width:min(640px,100%)}#start h1{font-size:34px;margin:0}#start ol{margin:4px 0 8px;line-height:1.4}#cam .say{top:8px}#bar{top:14%;bottom:30%}}
+</style></head><body>
+<div id="cam"><video id="v" playsinline muted></video><canvas id="ov"></canvas><div class="say" id="say">Loading…</div><div id="num">0</div><div id="half"></div>
+<div id="bar" role="img" aria-label="Squat depth"><div id="fill"></div><div id="goal"><span>deep enough</span></div></div><canvas id="coach" width="68" height="68" aria-hidden="true"></canvas>
+<div id="foot"><button class="btn" id="flip">Switch camera</button><button class="btn on" id="end">Finish</button></div></div>
+<div id="start"><div><canvas id="hero" width="68" height="68" aria-hidden="true"></canvas><h1>Squat check</h1>
+<ol><li>Prop your device up at about knee to hip height.</li><li>Stand <b>side-on</b>, far enough back that your whole body is in view.</li><li>Stand still until your coach calls out, then squat.</li></ol>
+<div class="pickrow" id="who"></div><div class="pickrow" id="lang"></div><button class="big" id="go">Turn on camera</button>
+<p class="note" id="err" role="alert">The video stays on this device. Nothing is recorded or uploaded.</p></div></div>
+<div id="done" hidden><div><h1 id="sum"></h1><p class="note">Did the count match what you really did?</p><div id="tbl"></div><button class="big" id="again">Go again</button><button class="btn" id="copy" style="width:100%;min-height:48px;margin-top:10px">Copy results</button></div></div>
+<script src="logic.js"></script><script src="coach.js"></script><script src="lines.js"></script><script src="voice.js"></script><script src="squat.js"></script>
+<script type="module">
+const $=i=>document.getElementById(i),V='1.5.0',CDN=`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${V}`,q=new URLSearchParams(location.search),phone=matchMedia('(pointer:coarse)').matches,model=['lite','full'].includes(q.get('model'))?q.get('model'):phone?'lite':'full';
+let saved;try{saved=JSON.parse(localStorage.getItem('showup1'))}catch{}
+let who=saved?.who==1?1:0,lang=LANGS[saved?.lang]?saved.lang:'hi',facing='user',ac,det,judge,stream,run=0,shout=0,fps=0,mode='',lock=null,phaseT=0,sayT=0;
+const coaches=COACHES().map((c,i)=>({name:saved?.coaches?.[i]?.name||c.name,look:{...c.look,...saved?.coaches?.[i]?.look},voice:{...c.voice,...(VOICES[saved?.coaches?.[i]?.voice?.kind]&&MOODS[saved.coaches[i].voice.mood]?saved.coaches[i].voice:{})}}));
+const player=makeVoice(()=>ac),me=()=>coaches[who],vo=()=>({lang,...me().voice}),line=k=>{const l=LINES[lang][me().voice.mood][k];if(!Array.isArray(l[0]))return{t:l[0],c:k};const i=Math.random()*l.length|0;return{t:l[i][0],c:k+i}};
+function yell(text,parts){const b=$('say');b.textContent=text;b.classList.toggle('long',text.length>10);b.classList.remove('yell');void b.offsetWidth;b.classList.add('yell');shout=performance.now()+700;sayT=performance.now();player.say(vo(),parts,text)}
+const say=k=>{const x=line(k);yell(x.t,[x.c])};
+function choices(){
+  $('who').innerHTML=coaches.map((c,i)=>`<button class="btn ${i==who?'on':''}" data-w="${i}" aria-pressed="${i==who}"></button>`).join('');[...$('who').children].forEach((b,i)=>{b.textContent=coaches[i].name;b.onclick=()=>{who=i;choices()}});
+  $('lang').innerHTML=Object.entries(LANGS).map(([k,l])=>`<button class="btn ${k==lang?'on':''}" aria-pressed="${k==lang}">${l.label}</button>`).join('');[...$('lang').children].forEach((b,i)=>b.onclick=()=>{lang=Object.keys(LANGS)[i];choices()});
+  paintThumb($('hero'),'airsquat',me().look,1)}
+choices();
+async function detector(){
+  if(det)return det;const{PoseLandmarker,FilesetResolver}=await import(`${CDN}/vision_bundle.mjs`),files=await FilesetResolver.forVisionTasks(`${CDN}/wasm`);
+  const make=delegate=>PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:`https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_${model}/float16/1/pose_landmarker_${model}.task`,delegate},runningMode:'VIDEO',numPoses:1});
+  try{det=await make('GPU');mode='GPU'}catch{det=await make('CPU');mode='CPU'}return det}
+async function camera(){stream?.getTracks().forEach(t=>t.stop());stream=window.__fakeCam?.()||await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:facing,width:{ideal:phone?640:960},height:{ideal:phone?480:720},frameRate:{ideal:30}}});$('v').srcObject=stream;await $('v').play();for(const e of[$('v'),$('ov')])e.style.transform=facing=='user'?'scaleX(-1)':'none'}
+const why=e=>e?.name=='NotAllowedError'?'Your browser blocked the camera. Allow it for this page, then try again.':e?.name=='NotFoundError'?'No camera found on this device.':e?.name=='NotReadableError'?'Another app is using the camera. Close it and try again.':!navigator.mediaDevices?'The camera only works on a secure link (https) or localhost.':'Could not start. Check your internet and try again.';
+$('go').onclick=async()=>{
+  const b=$('go');b.disabled=true;b.textContent='Getting ready…';$('err').textContent=det?'':`The first time downloads about ${model=='lite'?9:13} MB.`;
+  try{ac=wakeAudio(ac);player.warm(vo());await camera();await detector();
+    judge=makeSquat();drawn=-1;window.__judge=judge;player.ready(vo(),['lower','half','seen','stand','chest','feet',1,2,3,4,5,6,7,8,9,10]);$('num').textContent=0;$('half').textContent='';$('start').hidden=true;$('done').hidden=true;phaseT=performance.now();$('say').classList.add('long');$('say').textContent=lang=='hi'?'Side mein khade ho jao':'Stand side-on';run++;try{lock=await navigator.wakeLock?.request('screen')}catch{}loop(run)}
+  catch(e){console.error(e);stream?.getTracks().forEach(t=>t.stop());$('err').textContent=why(e)}
+  b.disabled=false;b.textContent='Turn on camera'};
+$('flip').onclick=async()=>{facing=facing=='user'?'environment':'user';try{await camera()}catch{facing=facing=='user'?'environment':'user';try{await camera()}catch{}}};
+const BONES=[[11,12],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32],[11,13],[13,15],[12,14],[14,16]];
+function skeleton(lm){const v=$('v'),c=$('ov'),W=Math.round(v.videoWidth/4),H=Math.round(v.videoHeight/4);if(c.width!=W||c.height!=H){c.width=W;c.height=H}const g=c.getContext('2d');g.clearRect(0,0,W,H);if(!lm)return;
+  const good=judge.phase!='find'&&judge.depth>=SQUAT.deep;for(const[a,b]of BONES){const p=lm[a],r=lm[b];if(Math.min(p.visibility,r.visibility)<.4)continue;const n=Math.ceil(Math.hypot((p.x-r.x)*W,(p.y-r.y)*H)/2);for(const[col,s]of[['#1a1016',5],[good?'#ffc94a':'#4cc2ae',3]]){g.fillStyle=col;for(let i=0;i<=n;i++)g.fillRect(Math.round((p.x+(r.x-p.x)*i/n)*W-s/2),Math.round((p.y+(r.y-p.y)*i/n)*H-s/2),s,s)}}}
+let lastV=-1,lastT=0,drawn=-1;
+function loop(id){
+  if(id!=run)return;requestAnimationFrame(()=>loop(id));const v=$('v'),n=performance.now();
+  if(v.readyState>=2&&v.currentTime!=lastV){lastV=v.currentTime;let lm;try{lm=det.detectForVideo(v,n).landmarks[0]}catch(e){console.error(e);return}
+    fps=fps*.95+(1000/Math.max(1,n-lastT))*.05;lastT=n;const was=judge.phase;
+    for(const e of judge.feed(lm,v.videoWidth,v.videoHeight,n/1000)){
+      if(e=='ready')say('seen');else if(e=='rep'){const x=judge.reps;$('num').textContent=x;buzz(30);const p=x%5==0?line('push'):null;yell(p?`${x}! ${p.t}`:x+'!',p?[x<31?x:{text:x+'!'},p.c]:[x<31?x:{text:x+'!'}])}
+      else if(e=='half'){say('half');$('half').textContent=`${judge.halves} half squat${judge.halves>1?'s':''}, not counted`}else if(e=='lost'){say('feet');phaseT=n}
+      else if(e=='chest')setTimeout(()=>id==run&&say('chest'),650);else say(e)}
+    if(judge.phase!=was)phaseT=n;if(judge.phase=='find'&&n-phaseT>7000){say('feet');phaseT=n}
+    skeleton(lm);const d=judge.phase=='find'?0:clamp(judge.depth,0,1);$('fill').style.height=d*100+'%';$('bar').className=d>=SQUAT.deep?'ok':''}
+  const pose=judge.phase=='find'?0:Math.round(clamp(judge.depth,0,1)*8)/8;if(pose!=drawn){drawn=pose;paintThumb($('coach'),'airsquat',me().look,pose)}
+}
+
+$('end').onclick=()=>{run++;lock?.release?.();lock=null;player.stop();stream?.getTracks().forEach(t=>t.stop());const l=judge.log;$('sum').textContent=`${judge.reps} squat${judge.reps==1?'':'s'}`;
+  $('tbl').innerHTML=l.length?`<table><tr><th>Squat</th><th>Depth</th><th>Lean</th><th>Time</th></tr>${l.map(x=>`<tr><td>${x.ok?x.n:'Half'}</td><td>${Math.round(x.depth*100)}%</td><td>${x.lean?x.lean+'°':'–'}</td><td>${x.secs}s</td></tr>`).join('')}</table>`:'<p>No squats seen this time.</p>';$('done').hidden=false};
+$('again').onclick=()=>{$('done').hidden=true;$('start').hidden=false};
+$('copy').onclick=async()=>{const t=JSON.stringify({reps:judge.reps,halves:judge.halves,fps:Math.round(fps),mode,model,video:`${$('v').videoWidth}x${$('v').videoHeight}`,log:judge.log});try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent=t}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('start').hidden&&$('done').hidden)$('end').click()});
+window.__stats=()=>({fps:Math.round(fps),mode,model});
+</script></body></html>

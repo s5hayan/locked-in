@@ -13,6 +13,8 @@ Built for the Sarvam Year-End Hackathon, *Hit the Gym* track.
 - **50 of the most common gym movements**, each performed by both coaches with the right equipment. See them all at `/moves.html`
 - Build a workout, paste one as plain text, or start from a ready-made plan
 - Live sessions with rep counting, timed holds, rests, pause and skip
+- **Squat check** at `/squat.html` (experimental): counts squats through your camera, rejects half squats and shouts corrections. Tracking runs on your device; the video is never uploaded
+- Built for phone browsers, upright or sideways
 - A four-week commitment tracker. **All money in the app is pretend. No payments are taken.**
 
 ## How Sarvam is used
@@ -26,7 +28,7 @@ If Sarvam can't be reached, the coach falls back to the voice built into your de
 
 ## Coming during the hackathon
 
-Spoken workouts and appeals (Saaras), a coach who plans your week and argues with your excuses (Sarvam 105B), verdicts on those excuses (Sarvam Prism), more Indian languages, and a coach who watches your squats through the camera.
+Spoken workouts and appeals (Saaras), a coach who plans your week and argues with your excuses (Sarvam 105B), verdicts on those excuses (Sarvam Prism), and more Indian languages.
 
 ## Run it
 

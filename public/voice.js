@@ -8,6 +8,14 @@ const SAY=[[/₹\s?([\d,]+)/g,(m,n)=>n.replace(/,/g,'')+' rupees'],[/\bdb\b/gi,'
  [/(\d)\s*kgs?\b/gi,'$1 kilos'],[/(\d)\s*secs?\b/gi,'$1 seconds'],[/(\d)\s*mins?\b/gi,'$1 minutes'],[/(\d)\s*[x×]\s*(\d)/g,'$1 sets of $2'],[/’/g,"'"]];
 const sayable=t=>SAY.reduce((s,[a,b])=>s.replace(a,b),String(t));
 
+// Browsers only allow sound after a tap, and phones cut it off after a call or app switch, so this is safe to call again and again.
+// 'playback' lets an iPhone on silent still hear the coach. It can pause their music, so it is handed back when the coach is muted.
+function wakeAudio(ac,loud=true){
+  try{if(navigator.audioSession)navigator.audioSession.type=loud?'playback':'auto'}catch{}
+  try{ac||=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume().catch(()=>{})}catch{}
+  return ac}
+const buzz=ms=>{try{if(navigator.userActivation?.hasBeenActive!==false)navigator.vibrate?.(ms)}catch{}};
+
 function makeVoice(getCtx){
   const packs={},bufs=new Map();let turn=0,playing=[];
   const pack=n=>packs[n]||=fetch(`voice/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete packs[n];throw e});

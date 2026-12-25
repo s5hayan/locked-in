@@ -18,7 +18,9 @@ const my=()=>({blurb:MOODS[me().voice.mood].blurb,hello:n=>lines().hello[0].repl
 const pick=k=>{const v=lines()[k];if(!Array.isArray(v[0]))return{t:v[0],c:k};const i=Math.floor(Math.random()*v.length);return{t:v[i][0],c:k+i}};
 const player=makeVoice(()=>ac),vo=()=>({lang:st.lang,...me().voice}),hush=()=>player.stop();
 const hello=()=>me().name==COACHES()[me().voice.kind=='male'?0:1].name?['hello']:[{text:said(lines().hello).replace('{n}',me().name)}];
-function wake(){try{ac||=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
+function wake(){ac=wakeAudio(ac,st.voice)}
+// Once sound has started, any tap or return to the page brings it back if the phone cut it off.
+addEventListener('pointerdown',()=>{if(ac&&ac.state!='running')wake()},true);
 function tone(f,d=.09,type='square',v=.12,to=f,at=0){if(!ac||!st.voice)return;try{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
 const whistle=()=>{for(let i=0;i<9;i++)tone(i%2?2350:2050,.05,'square',.09,i%2?2050:2350,i*.045)},thud=()=>tone(150,.12,'square',.16,55),win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.16,'square',.12,f,i*.12));
 // Everything he says also appears in his bubble, so it works on mute.
@@ -145,11 +147,11 @@ lib(){
 },
 live(){
   const s=st.sess;
-  app.innerHTML=`<div class="top"><button class="btn" id="quit">End</button><span class="pix" style="flex:1;text-align:center;font-size:27px">${esc(W()?.name||'Workout')}</span><button class="btn" id="mute" aria-pressed="${st.voice}">${st.voice?'Sound on':'Sound off'}</button></div><div class="segs" id="segs"></div><div style="height:8px;flex:none"></div>
+  app.innerHTML=`<div class="top"><button class="btn" id="quit">End</button><span class="pix" style="flex:1;text-align:center;font-size:27px">${esc(W()?.name||'Workout')}</span><button class="btn" id="mute" aria-pressed="${st.voice}">${st.voice?'Sound on':'Sound off'}</button></div><div class="segs" id="segs"></div><div class="gap" style="height:8px;flex:none"></div>
    ${stage(my().ready)}<div class="panel" id="pan"><h2 id="nm"></h2><p class="note" id="sub"></p><div class="count" id="cnt" role="timer"></div>
    <div class="acts"><button class="btn" id="pause">Pause</button><button class="btn on" id="main"></button><button class="btn" id="skip" aria-label="Skip exercise">Skip</button></div>
    <div class="opts" id="opts"><button data-t="slow">Slow</button><button data-t="normal">Normal</button><button data-t="fast">Fast</button><button data-t="tap">I’ll tap reps</button></div></div>`;
-  on('mute',()=>{st.voice=!st.voice;if(!st.voice)hush();$('mute').textContent=st.voice?'Sound on':'Sound off';$('mute').setAttribute('aria-pressed',st.voice);save()});
+  on('mute',()=>{st.voice=!st.voice;if(!st.voice)hush();wake();$('mute').textContent=st.voice?'Sound on':'Sound off';$('mute').setAttribute('aria-pressed',st.voice);save()});
   on('pause',()=>pause(true));on('quit',()=>pause(true));
   on('skip',()=>skipExercise(s,event));
   on('main',()=>{wake();const e=s.plan[s.i];if(s.phase!='work'){s.phase='work';s.t=0;s.rep=0;event('go')}else if(st.tap&&e.unit=='reps')addRep(s,event);else finishSet(s,event,true);hud()});
@@ -191,11 +193,11 @@ const restLine=(n,e)=>({text:st.lang=='hi'?`${n} second का rest.${e?` अग
 const upNext=s=>{const e=s.plan[s.i];return s.set<e.sets?restLine(e.rest):s.plan[s.i+1]&&restLine(e.rest,s.plan[s.i+1])};
 function event(k,v){
   const s=st.sess,e=s.plan[s.i];
-  if(k=='rep'){const left=e.amount-v;thud();$('stg').classList.remove('hit');void $('stg').offsetWidth;$('stg').classList.add('hit');
+  if(k=='rep'){const left=e.amount-v;thud();buzz(30);$('stg').classList.remove('hit');void $('stg').offsetWidth;$('stg').classList.add('hit');
     if(left>0){const x=left==2?pick('two'):left==1?pick('last'):v%5==0?pick('push'):null;yell(x?`${v}! ${x.t}`:v+'!',{parts:v>30?[{text:v+'!'}]:x?[v,x.c]:[v]})}}
-  else if(k=='go'){whistle();const n=upNext(s);if(n&&st.voice&&ac&&e.rest)player.ready(vo(),[n]);setTimeout(()=>{if(st.sess==s&&s.phase=='work'&&!s.rep&&!s.paused)yell(my().go,{parts:['go']})},350)}
+  else if(k=='go'){whistle();buzz(80);const n=upNext(s);if(n&&st.voice&&ac&&e.rest)player.ready(vo(),[n]);setTimeout(()=>{if(st.sess==s&&s.phase=='work'&&!s.rep&&!s.paused)yell(my().go,{parts:['go']})},350)}
   else if(k=='left'){if(v>5){if(s.phase=='rest'&&s.restFor<17)return;const x=pick(s.phase=='rest'?'up':'hold');yell(`${v} ${LINES[st.lang].sec[0]} ${x.t}`,{parts:[v<=30?v:{text:v+''},'sec',x.c]})}else{tone(v==1?880:660);yell(v+'!',{parts:[v]})}}
-  else if(k=='rest'){whistle();const x=pick('good');yell(x.t+' Rest.',{loud:false,parts:[x.c,restLine(v,s.set==1&&e)]})}
+  else if(k=='rest'){whistle();buzz([60,60,60]);const x=pick('good');yell(x.t+' Rest.',{loud:false,parts:[x.c,restLine(v,s.set==1&&e)]})}
   else if(k=='ready')yell(e.name+'!',{parts:[{text:intro(e)},'ready']});
   else if(k=='over')return finish();
   hud();save();
@@ -207,7 +209,7 @@ function finish(){
   if(ok){win();yell($('say').textContent,{parts:st.pay?['win',{text:st.lang=='hi'?`${st.pay} rupees वापस!`:`You earned back ${st.pay} rupees!`}]:['win']})}else yell($('say').textContent,{parts:['fail'],loud:false});
 }
 function pause(p){
-  const s=st.sess;if(!s)return;s.paused=p;$('cov')?.remove();save();if(!p){last=performance.now();return}
+  const s=st.sess;if(!s)return;s.paused=p;$('cov')?.remove();save();guard();if(!p){last=performance.now();return}
   hush();const d=document.createElement('div'),need=Math.ceil(setsIn(s.plan)*EARN_AT)-s.done;d.className='cover';d.id='cov';
   d.innerHTML=`<h2>Paused</h2><p style="margin:0 0 6px">${need>0?`${pl(need,'more set')} to earn today’s money.`:'You’ve done enough to earn today’s money.'}</p><button class="big" id="res">Keep going</button><button class="btn" id="stop">End workout</button>`;
   app.append(d);on('res',()=>{wake();pause(false);yell(my().resume,{parts:['resume']})});on('stop',finish);$('res').focus();
@@ -215,7 +217,7 @@ function pause(p){
 let last=performance.now(),lock=null;
 const tick0=async()=>{last=performance.now();try{lock=await navigator.wakeLock?.request('screen')}catch{}};
 setInterval(()=>{const n=performance.now(),dt=(n-last)/1000;last=n;const s=st.sess;if(st.s!='live'||!s||s.paused)return;step(s,dt,st.speed,st.tap,event);hud()},60);
-document.addEventListener('visibilitychange',()=>{const s=st.sess;if(st.s!='live'||!s)return;if(document.hidden){if(s.phase!='rest')pause(true)}else tick0()});
+document.addEventListener('visibilitychange',()=>{const s=st.sess;if(st.s!='live'||!s)return;if(document.hidden){if(s.phase!='rest')pause(true)}else{if(ac)wake();tick0()}});
 
 /* ---------- Animation: 12 frames a second, like a real sprite ---------- */
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let drawn=0;
@@ -235,7 +237,16 @@ function frame(n){
 requestAnimationFrame(frame);
 
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
-function go(s){clearTimeout(toastT);$('toast')?.remove();if(s!='live'){lock?.release?.();lock=null}st.s=s;app.className=s;views[s]();save()}
+function go(s){clearTimeout(toastT);$('toast')?.remove();if(s!='live'){lock?.release?.();lock=null}st.s=s;app.className=s;views[s]();save();guard()}
+// The phone's back button pauses a workout or goes back a screen, instead of leaving the site.
+// One spare history entry exists only while there is somewhere to go back to.
+let unwinding=false;
+const canBack=()=>st.s=='live'?!!st.sess&&!st.sess.paused:['edit','lib','coach'].includes(st.s)||(st.s=='choose'&&st.from=='home');
+function guard(){try{if(unwinding)return;if(canBack()){if(!history.state?.spare)history.pushState({spare:1},'')}else if(history.state?.spare){unwinding=true;history.back()}}catch{}}
+addEventListener('popstate',()=>{
+  if(unwinding){unwinding=false;return guard()}
+  if(history.state?.spare||!canBack())return;
+  if(st.s=='live')pause(true);else{$(st.s=='choose'?'take':'back').click();guard()}});
 function boot(d){
   let s=d?.s?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
   if(s){st={...fresh(),...s};if(!st.plans?.length)st.plans=plans();st.coaches=COACHES().map((d,i)=>{const c=st.coaches?.[i]||{};return{name:c.name||d.name,look:{...d.look,...c.look},voice:{kind:VOICES[c.voice?.kind]?c.voice.kind:d.voice.kind,mood:MOODS[c.voice?.mood]?c.voice.mood:d.voice.mood,tune:c.voice?.tune||1}}});if(!LANGS[st.lang])st.lang='hi';if(!me())st.who=0;if(!W())st.cur=0;
