@@ -1,0 +1,12 @@
+{
+  "name": "locked-in",
+  "private": true,
+  "scripts": {
+    "dev": "node --env-file=.env dev.mjs",
+    "record": "node --env-file=.env scripts/record.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "sarvamai": "^1.1.25"
+  }
+}
