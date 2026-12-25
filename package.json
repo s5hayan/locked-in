@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "node --env-file=.env dev.mjs",
     "record": "node --env-file=.env scripts/record.mjs",
+    "sprites": "node scripts/sprites.mjs",
     "test": "node --test"
   },
   "dependencies": {

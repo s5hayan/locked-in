@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Locked-In: all 50 movements</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Jersey+10&display=swap">
+<style>body{margin:0;padding:20px 16px 40px;background:#1f141c;color:#f7eedb;font:500 14px 'DM Sans',sans-serif}h1{font:400 40px 'Jersey 10',sans-serif;margin:0 0 16px}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}figure{margin:0;background:#235862;padding:6px 6px 10px}.two{display:flex}canvas{width:50%;aspect-ratio:1;image-rendering:pixelated}figcaption{text-align:center;font-weight:700}small{display:block;font-weight:500;opacity:.8}</style>
+</head><body><h1>All 50 movements</h1><div id="all"></div>
+<script src="logic.js"></script><script src="coach.js"></script><script>
+const N=92,all=LIB.map(m=>{const f=document.createElement('figure');f.innerHTML=`<div class="two"><canvas width="${N}" height="${N}"></canvas><canvas width="${N}" height="${N}"></canvas></div><figcaption>${m.name}<small>${m.group}</small></figcaption>`;document.getElementById('all').append(f);return{m,f,g:[...f.querySelectorAll('canvas')].map(c=>{const g=c.getContext('2d');return[g,makeCoach(g)]})}});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=0;
+function draw(n){if(!calm)requestAnimationFrame(draw);if(n-last<90)return;last=n;const t=calm?.8:Math.round((1-Math.cos(n/1200*Math.PI))/2*8)/8;
+  for(const{m,f,g}of all){const r=f.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;g.forEach(([c,d],i)=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,N,N);c.setTransform(1,0,0,1,N/2,N-10);d(m.anim,t,{look:LOOKS[i],face:'mad'})})}}
+requestAnimationFrame(draw);
+</script></body></html>

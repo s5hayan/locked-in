@@ -10,6 +10,7 @@ Built for the Sarvam Year-End Hackathon, *Hit the Gym* track.
 
 - Two pixel-art coaches, Bruno (tough) and Maya (upbeat), with editable looks, attitude and voice
 - Coaches speak **Hinglish** and **English**, using Sarvam voices
+- **50 of the most common gym movements**, each performed by both coaches with the right equipment. See them all at `/moves.html`
 - Build a workout, paste one as plain text, or start from a ready-made plan
 - Live sessions with rep counting, timed holds, rests, pause and skip
 - A four-week commitment tracker. **All money in the app is pretend. No payments are taken.**
@@ -40,10 +41,11 @@ npm run dev
 Then open http://localhost:4173.
 
 - `npm run record` re-records the coaches after you change [`public/lines.js`](public/lines.js). Lines that haven't changed are reused.
+- `npm run sprites` exports every movement to [`sprites/`](sprites), one row per movement and eight frames each.
 - `npm test` checks the workout parser, the session engine and the money rules.
 
 The key stays on the server. The browser never sees it.
 
 ## What existed before the hackathon
 
-The pixel-art coaches, workout player and commitment tracker were a prototype made shortly before the hackathon started, using the device's built-in voices. Everything that uses Sarvam was built during it.
+The pixel-art coaches with 23 movements, workout player and commitment tracker were a prototype made shortly before the hackathon started, using the device's built-in voices. Everything that uses Sarvam, and the other 27 movements, were built during it.

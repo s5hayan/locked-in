@@ -24,7 +24,7 @@ const whistle=()=>{for(let i=0;i<9;i++)tone(i%2?2350:2050,.05,'square',.09,i%2?2
 // Everything he says also appears in his bubble, so it works on mute.
 // parts: what to say, as recorded clips (a number or clip id) or {text} for a live line.
 function yell(text,{parts=[{text}],loud=true}={}){
-  const b=$('say');if(b){b.textContent=text;b.classList.remove('yell');if(loud){void b.offsetWidth;b.classList.add('yell')}}
+  const b=$('say');if(b){b.textContent=text;b.classList.remove('yell');b.classList.toggle('long',text.length>14);if(loud){void b.offsetWidth;b.classList.add('yell')}}
   shoutUntil=performance.now()+(loud?650:1100);
   if(st.voice&&ac)player.say(vo(),parts,text);
 }
@@ -223,13 +223,13 @@ function frame(n){
   requestAnimationFrame(frame);const cv=$('stage');if(!cv||n-drawn<80)return;drawn=n;
   const s=st.sess,ease=x=>(1-Math.cos(x*2*Math.PI))/2,a=scene.anim;let t;
   if(st.s=='live'&&s&&s.phase=='work'){const e=s.plan[s.i],timed=e.unit=='sec';
-    if(timed)t=['plank'].includes(a)?ease(s.t/2.4):ease(s.t/({jack:.9,climber:.6,knees:.55}[a]||2.4));
+    if(timed)t=['plank'].includes(a)?ease(s.t/2.4):ease(s.t/({jack:.9,climber:.6,knees:.55,run:.65}[a]||2.4));
     else if(st.tap)t=Math.max(0,1-(performance.now()-shoutUntil+650)/700);else t=ease((s.t/repTime(e,st.speed))%1)}
   else t=scene.still||calm.matches?0:a=='cheer'?ease(n/700):ease(n/2200);
   if(calm.matches&&st.s=='live')t=t>.5?1:0;
   const shout=performance.now()<shoutUntil,blink=n%3600<130;
   if(scene.group)return paintStage(cv,{mood:'',tall:92,wide:98,base:24,group:st.coaches.map((c,i)=>({look:c.look,x:i?25:-25,anim:i==st.who?'idle':'cross',t:i==st.who&&!calm.matches?Math.round(ease(n/2200)*8)/8:0,shout:shout&&i==st.who,blink,face:i==st.who&&c.voice.mood=='hype'?'glad':''}))});
-  const tall=['press','pullup','pulldown','jack','cheer'].includes(a);
+  const tall=TALL.includes(a);
   paintStage(cv,{...scene,look:me().look,t:Math.round(t*8)/8,shout,blink,tall:st.s=='live'||tall?92:80});
 }
 requestAnimationFrame(frame);

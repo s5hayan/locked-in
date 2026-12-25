@@ -1,0 +1,309 @@
+{
+ "frameWidth": 96,
+ "frameHeight": 92,
+ "frames": 8,
+ "floorY": 80,
+ "note": "Play frames 1 to 8 and back for one rep.",
+ "rows": [
+  {
+   "row": 0,
+   "id": "squat",
+   "name": "Barbell squat",
+   "group": "Legs"
+  },
+  {
+   "row": 1,
+   "id": "bwsquat",
+   "name": "Bodyweight squat",
+   "group": "Legs"
+  },
+  {
+   "row": 2,
+   "id": "lunge",
+   "name": "Lunge",
+   "group": "Legs"
+  },
+  {
+   "row": 3,
+   "id": "deadlift",
+   "name": "Deadlift",
+   "group": "Back"
+  },
+  {
+   "row": 4,
+   "id": "rdl",
+   "name": "Romanian deadlift",
+   "group": "Legs"
+  },
+  {
+   "row": 5,
+   "id": "thrust",
+   "name": "Hip thrust",
+   "group": "Legs"
+  },
+  {
+   "row": 6,
+   "id": "calf",
+   "name": "Calf raise",
+   "group": "Legs"
+  },
+  {
+   "row": 7,
+   "id": "bench",
+   "name": "Bench press",
+   "group": "Chest"
+  },
+  {
+   "row": 8,
+   "id": "pushup",
+   "name": "Push-up",
+   "group": "Chest"
+  },
+  {
+   "row": 9,
+   "id": "dip",
+   "name": "Dip",
+   "group": "Chest"
+  },
+  {
+   "row": 10,
+   "id": "ohp",
+   "name": "Overhead press",
+   "group": "Shoulders"
+  },
+  {
+   "row": 11,
+   "id": "lateral",
+   "name": "Lateral raise",
+   "group": "Shoulders"
+  },
+  {
+   "row": 12,
+   "id": "pullup",
+   "name": "Pull-up",
+   "group": "Back"
+  },
+  {
+   "row": 13,
+   "id": "pulldown",
+   "name": "Lat pulldown",
+   "group": "Back"
+  },
+  {
+   "row": 14,
+   "id": "row",
+   "name": "Bent-over row",
+   "group": "Back"
+  },
+  {
+   "row": 15,
+   "id": "curl",
+   "name": "Biceps curl",
+   "group": "Arms"
+  },
+  {
+   "row": 16,
+   "id": "pushdown",
+   "name": "Triceps pushdown",
+   "group": "Arms"
+  },
+  {
+   "row": 17,
+   "id": "situp",
+   "name": "Sit-up",
+   "group": "Core"
+  },
+  {
+   "row": 18,
+   "id": "legraise",
+   "name": "Leg raise",
+   "group": "Core"
+  },
+  {
+   "row": 19,
+   "id": "plank",
+   "name": "Plank",
+   "group": "Core"
+  },
+  {
+   "row": 20,
+   "id": "climber",
+   "name": "Mountain climber",
+   "group": "Cardio"
+  },
+  {
+   "row": 21,
+   "id": "jack",
+   "name": "Jumping jack",
+   "group": "Cardio"
+  },
+  {
+   "row": 22,
+   "id": "knees",
+   "name": "High knees",
+   "group": "Cardio"
+  },
+  {
+   "row": 23,
+   "id": "frontsquat",
+   "name": "Front squat",
+   "group": "Legs"
+  },
+  {
+   "row": 24,
+   "id": "goblet",
+   "name": "Goblet squat",
+   "group": "Legs"
+  },
+  {
+   "row": 25,
+   "id": "bulgarian",
+   "name": "Bulgarian split squat",
+   "group": "Legs"
+  },
+  {
+   "row": 26,
+   "id": "legpress",
+   "name": "Leg press",
+   "group": "Legs"
+  },
+  {
+   "row": 27,
+   "id": "legext",
+   "name": "Leg extension",
+   "group": "Legs"
+  },
+  {
+   "row": 28,
+   "id": "legcurl",
+   "name": "Leg curl",
+   "group": "Legs"
+  },
+  {
+   "row": 29,
+   "id": "swing",
+   "name": "Kettlebell swing",
+   "group": "Legs"
+  },
+  {
+   "row": 30,
+   "id": "incline",
+   "name": "Incline press",
+   "group": "Chest"
+  },
+  {
+   "row": 31,
+   "id": "dbbench",
+   "name": "Dumbbell bench press",
+   "group": "Chest"
+  },
+  {
+   "row": 32,
+   "id": "fly",
+   "name": "Chest fly",
+   "group": "Chest"
+  },
+  {
+   "row": 33,
+   "id": "crossover",
+   "name": "Cable crossover",
+   "group": "Chest"
+  },
+  {
+   "row": 34,
+   "id": "seatedrow",
+   "name": "Seated cable row",
+   "group": "Back"
+  },
+  {
+   "row": 35,
+   "id": "dbrow",
+   "name": "One-arm dumbbell row",
+   "group": "Back"
+  },
+  {
+   "row": 36,
+   "id": "backext",
+   "name": "Back extension",
+   "group": "Back"
+  },
+  {
+   "row": 37,
+   "id": "shrug",
+   "name": "Shrug",
+   "group": "Back"
+  },
+  {
+   "row": 38,
+   "id": "dbpress",
+   "name": "Dumbbell shoulder press",
+   "group": "Shoulders"
+  },
+  {
+   "row": 39,
+   "id": "frontraise",
+   "name": "Front raise",
+   "group": "Shoulders"
+  },
+  {
+   "row": 40,
+   "id": "reardelt",
+   "name": "Rear delt fly",
+   "group": "Shoulders"
+  },
+  {
+   "row": 41,
+   "id": "facepull",
+   "name": "Face pull",
+   "group": "Shoulders"
+  },
+  {
+   "row": 42,
+   "id": "hammer",
+   "name": "Hammer curl",
+   "group": "Arms"
+  },
+  {
+   "row": 43,
+   "id": "ohext",
+   "name": "Overhead triceps extension",
+   "group": "Arms"
+  },
+  {
+   "row": 44,
+   "id": "skull",
+   "name": "Skull crusher",
+   "group": "Arms"
+  },
+  {
+   "row": 45,
+   "id": "crunch",
+   "name": "Crunch",
+   "group": "Core"
+  },
+  {
+   "row": 46,
+   "id": "hanging",
+   "name": "Hanging leg raise",
+   "group": "Core"
+  },
+  {
+   "row": 47,
+   "id": "twist",
+   "name": "Russian twist",
+   "group": "Core"
+  },
+  {
+   "row": 48,
+   "id": "burpee",
+   "name": "Burpee",
+   "group": "Cardio"
+  },
+  {
+   "row": 49,
+   "id": "run",
+   "name": "Treadmill run",
+   "group": "Cardio"
+  }
+ ]
+}

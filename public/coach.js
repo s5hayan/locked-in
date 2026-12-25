@@ -84,7 +84,38 @@ const POSES={
  legraise:[P(LIE,{chest:[-9,-5],hip:[4,-5],n:[2,-1],f:[4,-1],a:[21,-3],b:[22,-4]}),{a:[10,-21],b:[12,-20]}],
  jack:[STAND,{hip:[0,-17],chest:[0,-30],n:[-15,-54],f:[15,-54],a:[-13,-1],b:[13,-1]}],
  knees:[P(SIDE,{a:[7,-11],b:[-2,0],n:[-5,-18],f:[11,-25]}),{a:[-3,0],b:[8,-11],n:[8,-25],f:[-3,-18],hip:[0,-16],chest:[1,-29]}],
+ // The moves below bring their own equipment: back() draws behind the coach, front() just under the near arm.
+ // knee and elbow choose which way a joint bends. A third pose adds a step in the middle.
+ incline:[P(SIDE,{hip:[1,-11],chest:[-8,-21],n:[12,-37],f:[14,-37],a:[9,0],b:[12,0],head:[-2,0],back(d){d.rod([-17,-30],[1,-9],2,'red');d.box(-1,-9,9,3,C.red,C.redL);d.box(2,-5,3,5,C.iron);d.box(-13,-15,3,15,C.iron)},front(d,q){d.disc(q.n[0]+1,q.n[1],6)}}),{n:[5,-25],f:[7,-25]}],
+ dbbench:[P(LIE,{chest:[-5,-15],hip:[8,-14],n:[-7,-35],f:[1,-35],a:[17,0],b:[20,0],back(d){d.bench(-27,46)},front(d,q){d.db(q.f);d.db(q.n)}}),{n:[-10,-22],f:[3,-23]}],
+ fly:[P(STAND,{hip:[0,-12],chest:[0,-25],n:[-21,-26],f:[21,-26],a:[-8,0],b:[8,0],back(d,q){d.box(-10,-9,20,3,C.red,C.redL);d.box(-2,-5,4,5,C.iron);d.box(-7,-52,14,40,C.iron,C.ironL);for(const h of[q.n,q.f]){d.line([0,-50],[h[0],-50]);d.line([h[0],-50],h)}},front(d,q){for(const h of[q.n,q.f])d.box(h[0]-2,h[1]-6,4,11,C.red,C.redL)}}),{n:[-4,-25],f:[4,-25]}],
+ crossover:[P(STAND,{n:[-21,-37],f:[21,-37],a:[-6,0],b:[6,0],back(d,q){for(const[x,h]of[[-1,q.n],[1,q.f]]){d.box(x*31-2,-66,4,66,C.iron,C.ironL);d.line([x*29,-62],h)}},front(d,q){for(const h of[q.n,q.f])d.box(h[0]-2,h[1]-1,4,2,C.steel)}}),{n:[-4,-17],f:[4,-17],chest:[0,-27]}],
+ seatedrow:[P(SIDE,{hip:[-9,-10],chest:[-5,-22],n:[13,-18],f:[15,-18],a:[7,-5],b:[9,-5],head:[1,0],back(d,q){d.box(-17,-7,17,3,C.red,C.redL);d.box(-11,-3,3,3,C.iron);d.box(26,-46,5,46,C.iron,C.ironL);d.box(14,-13,2,13,C.iron);d.line([26,-16],q.n)},front(d,q){d.box(q.n[0]-1,q.n[1]-3,2,6,C.steel)}}),{chest:[-10,-22],n:[-3,-17],f:[-1,-17]}],
+ dbrow:[{hip:[-8,-14],chest:[4,-20],n:[4,-6],f:[12,-10],a:[-9,0],b:[-4,0],w:2,head:[6,3],back(d){d.bench(4,22)},front(d,q){d.db(q.n)}},{n:[-2,-16]}],
+ backext:[{hip:[-2,-17],chest:[9,-10],n:[8,-5],f:[10,-5],a:[-13,-3],b:[-11,-3],w:2,head:[5,9],back(d){d.box(-3,-13,8,4,C.red,C.redL);d.box(0,-8,3,8,C.iron);d.box(-19,-3,24,2,C.iron,C.ironL)}},{chest:[8,-26],n:[9,-21],f:[11,-21],head:[2,1]}],
+ facepull:[P(SIDE,{n:[17,-31],f:[19,-31],a:[-5,0],b:[3,0],elbow:[-1,-.6],back(d,q){d.box(28,-66,4,66,C.iron,C.ironL);d.line([28,-35],q.n)},front(d,q){d.box(q.n[0],q.n[1]-4,2,8,C.steel)}}),{n:[8,-30],f:[10,-30],chest:[-1,-28]}],
+ shrug:[P(STAND,{n:[-12,-13],f:[12,-13],head:[0,-1],front(d,q){d.bell(q.n);d.bell(q.f)}}),{chest:[0,-32],n:[-12,-17],f:[12,-17],head:[0,4]}],
+ dbpress:[P(STAND,{n:[-15,-30],f:[15,-30],front(d,q){d.bell(q.n);d.bell(q.f)}}),{n:[-11,-56],f:[11,-56]}],
+ frontraise:[P(SIDE,{n:[4,-13],f:[7,-13],front(d,q){d.db(q.f);d.db(q.n)}}),{n:[19,-28],f:[22,-28]}],
+ reardelt:[P(STAND,{hip:[0,-14],chest:[0,-21],n:[-6,-6],f:[6,-6],a:[-6,0],b:[6,0],head:[0,5],front(d,q){d.bell(q.n);d.bell(q.f)}}),{n:[-22,-24],f:[22,-24]}],
+ frontsquat:[P(STAND,{n:[-9,-29],f:[9,-29],a:[-6,0],b:[6,0],front(d,q){d.bar(q.chest[1]+1)}}),{hip:[0,-7],chest:[0,-19],n:[-9,-20],f:[9,-20],a:[-8,0],b:[8,0]}],
+ goblet:[P(STAND,{n:[-3,-21],f:[3,-21],a:[-6,0],b:[6,0],front(d,q){d.vbell([0,q.n[1]])}}),{hip:[0,-7],chest:[0,-19],n:[-3,-12],f:[3,-12],a:[-8,0],b:[8,0]}],
+ bulgarian:[P(SIDE,{hip:[1,-15],chest:[2,-28],n:[0,-14],f:[7,-14],a:[6,0],b:[-13,-9],back(d){d.bench(-23,14)},front(d,q){d.db(q.f);d.db(q.n)}}),{hip:[-1,-9],chest:[1,-22],n:[-1,-8],f:[7,-8]}],
+ legpress:[P(SIDE,{hip:[-7,-8],chest:[-15,-18],n:[-6,-6],f:[-4,-6],a:[11,-19],b:[13,-21],head:[-1,0],back(d,q){d.rod([4,-2],[30,-34],1,'iron');d.rod([-25,-28],[-10,-5],2,'red');d.box(-13,-4,12,3,C.red,C.redL);const[x,y]=q.a;d.disc(x+14,y-8,6);d.rod([x+4,y-11],[x+11,y+3],1.5,'iron')}}),{a:[1,-13],b:[3,-15]}],
+ legext:[P(SIDE,{hip:[-5,-14],chest:[-6,-27],n:[-4,-13],f:[-2,-13],a:[3,-2],b:[5,-2],back(d){d.box(-14,-33,3,23,C.red,C.redL);d.box(-13,-11,14,3,C.red,C.redL);d.box(-8,-7,4,7,C.iron)},front(d,q){d.roll(q.a[0]+3,q.a[1]-6)}}),{a:[10,-11],b:[12,-11]}],
+ legcurl:[{hip:[-6,-14],chest:[7,-15],n:[11,-5],f:[14,-5],a:[-20,-10],b:[-19,-11],w:2,head:[10,3],knee:[-1,1],back(d){d.box(-16,-10,34,3,C.red,C.redL);d.box(-10,-6,3,6,C.iron);d.box(10,-6,3,6,C.iron)},front(d,q){d.roll(q.a[0]-2,q.a[1]-5)}},{a:[-13,-19],b:[-12,-20]}],
+ swing:[{hip:[-7,-12],chest:[3,-20],n:[-4,-13],f:[-2,-13],a:[-3,0],b:[2,0],w:2,head:[5,2],front(d,q){d.kettle(q.n)}},P(SIDE,{n:[18,-28],f:[20,-28],head:[0,0]})],
+ hammer:[P(STAND,{n:[-11,-14],f:[11,-14],front(d,q){d.vbell(q.n);d.vbell(q.f)}}),{n:[-11,-29],f:[11,-29]}],
+ ohext:[P(SIDE,{n:[-10,-54],f:[-8,-54],elbow:[.2,-1],back(d,q){d.vbell([q.n[0],q.n[1]+2])}}),{n:[-13,-36],f:[-11,-36]}],
+ skull:[P(LIE,{chest:[-5,-15],hip:[8,-14],n:[-3,-35],f:[-1,-35],a:[17,0],b:[20,0],elbow:[.6,-1],back(d){d.bench(-27,46)},front(d,q){d.disc(q.n[0],q.n[1],4.5)}}),{n:[-15,-27],f:[-13,-27]}],
+ hanging:[P(SIDE,{chest:[0,-42],hip:[0,-29],n:[-7,-62],f:[-5,-62],a:[-2,-13],b:[1,-13],back(d){d.box(-25,-66,3,66,C.iron,C.ironL);d.box(-25,-65,24,2,C.steel)}}),{a:[14,-29],b:[16,-27],hip:[1,-29]}],
+ crunch:[P(LIE,{chest:[-9,-5],hip:[4,-5],n:[-13,-13],f:[-11,-13],a:[14,0],b:[17,0]}),{chest:[-6,-10],n:[-9,-19],f:[-7,-19]}],
+ twist:[P(STAND,{hip:[0,-6],chest:[0,-19],n:[-15,-10],f:[-9,-9],a:[-9,0],b:[9,0],front(d,q){d.disc((q.n[0]+q.f[0])/2,q.n[1]+1,6.4)}}),{n:[9,-9],f:[15,-10]}],
+ burpee:[P(SIDE,{hip:[0,-20],chest:[1,-33],n:[-9,-53],f:[11,-53],a:[-3,-5],b:[2,-5],head:[0,0]}),{hip:[-5,-9],chest:[4,-18],n:[9,-2],f:[12,-2],a:[-3,0],b:[0,0],head:[5,3]},P(PRONE,{hip:[-6,-12],chest:[8,-17]})],
+ run:[P(SIDE,{hip:[-2,-19],chest:[0,-32],a:[8,-10],b:[-11,-9],n:[-8,-24],f:[11,-29],back(d){d.box(24,-38,3,36,C.iron,C.ironL);d.box(17,-40,11,4,C.red,C.redL)},floor(d){d.box(-22,-3,48,4,C.iron,C.ironL)}}),{hip:[-1,-18],chest:[1,-31],a:[-1,-4],b:[2,-11],n:[2,-20],f:[4,-20]},{hip:[-2,-19],chest:[0,-32],a:[-11,-9],b:[8,-10],n:[10,-29],f:[-7,-24]}],
 };
+// Poses that reach overhead need a taller frame.
+const TALL=['press','pullup','pulldown','jack','cheer','dbpress','crossover','fly','ohext','hanging','burpee','facepull','run'];
 
 function makeCoach(g){
   let P0=null,cells=null,lk=null,pal=null;
@@ -92,6 +123,7 @@ function makeCoach(g){
 }
 function drawCoach(g,C,cells,look,name,t,o){
   const slim=look.build=='slim';
+  const ks=POSES[name]||POSES.clap,kn=ks[0].knee,el=ks[0].elbow;
   const px=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
   const box=(x,y,w,h,c,l)=>{px(x-1,y-1,w+2,h+2,C.K);px(x,y,w,h,c);if(l)px(x,y,w,1,l)};
   // One thick rounded line through pts. Radius may taper; pixels facing away from the light use the shade colour.
@@ -110,9 +142,9 @@ function drawCoach(g,C,cells,look,name,t,o){
     const p=[m[0]+nx,m[1]+ny],q=[m[0]-nx,m[1]-ny];return score(p)>score(q)?p:q;
   }
   const SK=[C.S,C.s,C.L];
-  function arm(s,h,side){const front=side!=0,e=joint(s,h,17,p=>front?p[0]*side+p[1]*.7:-p[0]+p[1]*.4);part([s,e,h],slim?[2.3,2,1.8]:[2.7,2.2,2],SK);px(h[0]-2,h[1]-2,4,4,C.S);px(h[0]-2,h[1]+1,4,1,C.s)}
+  function arm(s,h,side){const front=side!=0,e=joint(s,h,17,el?p=>p[0]*el[0]+p[1]*el[1]:p=>front?p[0]*side+p[1]*.7:-p[0]+p[1]*.4);part([s,e,h],slim?[2.3,2,1.8]:[2.7,2.2,2],SK);px(h[0]-2,h[1]-2,4,4,C.S);px(h[0]-2,h[1]+1,4,1,C.s)}
   function leg(s,f,side){
-    const an=[f[0],f[1]-3],k=joint(s,an,12.2,p=>side?p[0]*side:p[0]-p[1]*.6);
+    const an=[f[0],f[1]-3],k=joint(s,an,12.2,kn?p=>p[0]*kn[0]+p[1]*kn[1]:p=>side?p[0]*side:p[0]-p[1]*.6);
     part([s,k,an],slim?[3,2.3,1.9]:[3.2,2.6,2.1],SK);tube([s,mp(s,k,.75)],3.4,[C.short,C.shortD]);
     const x=Math.round(f[0]-3)+(side<0?-1:side>0?0:1),y=Math.round(f[1]);box(x,y-3,7,3,C.shoe);px(x,y-1,7,1,C.shoeD);px(x+4,y-3,1,1,C.tank);
   }
@@ -135,11 +167,20 @@ function drawCoach(g,C,cells,look,name,t,o){
   const bar=y=>{y=Math.round(y);px(-31,y-1,63,3,C.K);px(-31,y,63,1,C.steel);for(const s of[-1,1]){box(s*25-2,y-8,4,17,C.red,C.redL);box(s*29-1,y-5,3,11,C.gold)}};
   const bell=p=>{const x=Math.round(p[0]),y=Math.round(p[1]);px(x-4,y-1,8,2,C.steel);box(x-7,y-3,3,6,C.iron,C.ironL);box(x+4,y-3,3,6,C.iron,C.ironL)};
   {
-    const[A,B]=POSES[name]||POSES.clap,q={};
+    // Pick the pair of poses this moment falls between.
+    const leg_=Math.min(ks.length-2,Math.floor(t*(ks.length-1))),A=ks.length>2?P(ks[0],ks[leg_]):ks[0],B=ks[leg_+1],q={};t=t*(ks.length-1)-leg_;
     for(const k of['hip','chest','n','f','a','b'])q[k]=mp(A[k],B[k]||A[k],t);
     const ho=mp(A.head||[0,0],B.head||A.head||[0,0],t),front=A.w>4,w=slim&&A.w>4?A.w-1:A.w,lie=A.lie&&!(B.up&&t>.45),pr=A.prop,ch=q.chest,hy=q.n[1];
     const sn=[ch[0]-w,ch[1]+1],sf=[ch[0]+w,ch[1]+1],hw=front?3.4:1;
     // Equipment behind the coach
+    const rod=(a,b,r,k)=>part([a,b],r,k=='red'?[C.red,'#a92c31',C.redL]:[C.iron,C.shortD,C.ironL]);
+    const d={box,disc,bar,bell,rod,db:p=>{part([p,[p[0]+.01,p[1]]],3.4,[C.iron,C.shortD,C.ironL]);px(p[0]-1,p[1]-1,2,2,C.steel)},
+      vbell:p=>{const x=Math.round(p[0]),y=Math.round(p[1]);px(x-1,y-4,2,8,C.steel);box(x-3,y-7,6,3,C.iron,C.ironL);box(x-3,y+4,6,3,C.iron,C.ironL)},
+      kettle:p=>{const x=Math.round(p[0]),y=Math.round(p[1]);box(x-3,y-1,7,4,C.steel);px(x-1,y+1,3,2,C.K);disc(x+.5,y+7,4)},
+      roll:(x,y)=>part([[x,y],[x+.01,y]],2.4,[C.red,'#a92c31',C.redL]),
+      bench:(x,w)=>{box(x,-9,w,3,C.red,C.redL);box(x+3,-5,3,5,C.iron);box(x+w-6,-5,3,5,C.iron)},
+      line:(a,b)=>{const n=Math.ceil(Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1])))||1;for(let i=0;i<=n;i++){const[x,y]=mp(a,b,i/n);px(x,y,1,1,C.steel)}}};
+    A.back?.(d,q);A.floor?.(d,q);
     if(pr=='bench'){box(-27,-9,46,3,C.red,C.redL);box(-20,-5,3,5,C.iron);box(10,-5,3,5,C.iron)}
     if(pr=='block'){box(-13,-3,26,3,C.iron,C.ironL)}
     if(pr=='pullbar'||pr=='cablebar'){if(pr=='pullbar'){box(-24,-62,2,62,C.iron);box(22,-62,2,62,C.iron);box(-24,-61,48,2,C.steel)}else{px(0,-120,1,120+Math.round(hy),C.steel);box(-19,hy-1,38,2,C.steel);box(-9,-9,18,3,C.red,C.redL);box(-1,-5,3,5,C.iron)}}
@@ -155,6 +196,7 @@ function drawCoach(g,C,cells,look,name,t,o){
     if(pr=='plate'||pr=='bench')disc(q.n[0]+1,q.n[1],pr=='bench'?6:6.4);
     if(pr=='rope')box(q.n[0]-2,hy-1,7,2,C.steel);
     if(pr=='bells'){bell(q.n);bell(q.f)}
+    A.front?.(d,q);
     if(front)arm(sf,q.f,1);arm(sn,q.n,front?-1:0);
   }
 }
@@ -192,6 +234,8 @@ function paintStage(cv,o){
   });
 }
 function paintThumb(cv,anim,look,t=.8){
-  const N=68;cv.width=cv.height=N;const g=cv.getContext('2d'),tall=['pullup','pulldown','press','jack'].includes(anim);
+  const N=68;cv.width=cv.height=N;const g=cv.getContext('2d'),tall=TALL.includes(anim);
   g.setTransform(1,0,0,1,N/2,tall?N+(anim=='pullup'?6:0):N-4);makeCoach(g)(anim,anim=='pullup'?.1:t,{look});
 }
+
+if(typeof module!='undefined')module.exports={POSES,LOOKS,TALL,makeCoach};

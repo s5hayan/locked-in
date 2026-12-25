@@ -19,12 +19,39 @@ const LIB=[
 ['row','Bent-over row','Back','row','reps',10,2.6,1,/\brows?\b/],
 ['curl','Biceps curl','Arms','curl','reps',12,2.6,1,/curl/],
 ['pushdown','Triceps pushdown','Arms','pushdown','reps',12,2.4,1,/push ?down|tricep/],
-['situp','Sit-up','Core','situp','reps',15,2.4,0,/(sit)[ -]?ups?\b|crunch/],
+['situp','Sit-up','Core','situp','reps',15,2.4,0,/sit[ -]?ups?\b/],
 ['legraise','Leg raise','Core','legraise','reps',12,2.6,0,/leg raise/],
 ['plank','Plank','Core','plank','sec',45,0,0,/plank/],
 ['climber','Mountain climber','Cardio','climber','sec',30,0,0,/climber/],
 ['jack','Jumping jack','Cardio','jack','sec',40,0,0,/jack/],
-['knees','High knees','Cardio','knees','sec',30,0,0,/high knee|run|treadmill|jog/],
+['knees','High knees','Cardio','knees','sec',30,0,0,/high knee/],
+['frontsquat','Front squat','Legs','frontsquat','reps',8,3.2,1,/front squat/],
+['goblet','Goblet squat','Legs','goblet','reps',12,2.8,1,/goblet/],
+['bulgarian','Bulgarian split squat','Legs','bulgarian','reps',10,2.8,1,/bulgarian|split squat/],
+['legpress','Leg press','Legs','legpress','reps',12,2.8,1,/leg press/],
+['legext','Leg extension','Legs','legext','reps',12,2.4,1,/(leg|quad) ext/],
+['legcurl','Leg curl','Legs','legcurl','reps',12,2.4,1,/(leg|hamstring|ham) curl/],
+['swing','Kettlebell swing','Legs','swing','reps',15,1.8,1,/swing/],
+['incline','Incline press','Chest','incline','reps',8,3,1,/incline(?!.*(curl|fl(y|ies)))/],
+['dbbench','Dumbbell bench press','Chest','dbbench','reps',10,2.8,1,/(\bdb|dumb ?bell).*(bench|chest press)/],
+['fly','Chest fly','Chest','fly','reps',12,2.6,1,/\bfl(y|ys|yes|ies)\b|pec ?deck/],
+['crossover','Cable crossover','Chest','crossover','reps',12,2.6,1,/cross ?over/],
+['seatedrow','Seated cable row','Back','seatedrow','reps',10,2.6,1,/(seated|cable).*\brows?\b/],
+['dbrow','One-arm dumbbell row','Back','dbrow','reps',10,2.6,1,/(\bdb|dumb ?bell|one[ -]arm|single[ -]arm).*\brows?\b/],
+['backext','Back extension','Back','backext','reps',12,2.8,0,/back ext|hyper ?ext/],
+['shrug','Shrug','Back','shrug','reps',12,2.2,1,/shrug/],
+['dbpress','Dumbbell shoulder press','Shoulders','dbpress','reps',10,2.8,1,/(\bdb|dumb ?bell|arnold|seated).*(shoulder|overhead) press|arnold/],
+['frontraise','Front raise','Shoulders','frontraise','reps',12,2.6,1,/front raise/],
+['reardelt','Rear delt fly','Shoulders','reardelt','reps',12,2.6,1,/rear delt|reverse fl/],
+['facepull','Face pull','Shoulders','facepull','reps',12,2.4,1,/face ?pull/],
+['hammer','Hammer curl','Arms','hammer','reps',12,2.6,1,/hammer/],
+['ohext','Overhead triceps extension','Arms','ohext','reps',12,2.6,1,/overhead.*ext|tricep.* ext/],
+['skull','Skull crusher','Arms','skull','reps',10,2.6,1,/skull/],
+['crunch','Crunch','Core','crunch','reps',20,1.8,0,/crunch/],
+['hanging','Hanging leg raise','Core','hanging','reps',10,2.8,0,/hanging|knee raise/],
+['twist','Russian twist','Core','twist','reps',20,1.6,1,/twist/],
+['burpee','Burpee','Cardio','burpee','reps',10,3.4,0,/burpee/],
+['run','Treadmill run','Cardio','run','sec',300,0,0,/\brun|treadmill|jog/],
 ].map(([id,name,group,anim,unit,amount,tempo,w,re])=>({id,name,group,anim,unit,amount,tempo,w,re}));
 const CUSTOM={id:'custom',anim:'clap',tempo:2.6,w:1,unit:'reps',amount:10};
 const libOf=id=>LIB.find(l=>l.id==id)||CUSTOM;
@@ -32,9 +59,9 @@ const newEx=(id,o={})=>{const l=libOf(id);return{id,name:l.name||'Exercise',sets
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 function matchLib(t){
-  t=t.toLowerCase();if(/leg (press|curl|extension)|hamstring curl/.test(t))return null;
+  t=t.toLowerCase();
   // Specific names first, so "Romanian deadlift" is not read as "Deadlift".
-  const order=['bwsquat','lunge','rdl','pushdown','pulldown','legraise','calf','thrust'];
+  const order=['reardelt','incline','legcurl','frontsquat','goblet','bulgarian','dbbench','dbpress','seatedrow','dbrow','ohext','hanging','hammer','frontraise','bwsquat','lunge','rdl','pushdown','pulldown','legraise','calf','thrust'];
   return[...order.map(libOf),...LIB].find(l=>l.re.test(t))||null;
 }
 function parseLine(line){
@@ -97,4 +124,4 @@ function step(s,dt,speed,tap,say){
     if(s.t>=len){s.phase='work';s.t=0;s.rep=0;say('go')}
   }
 }
-if(typeof module!='undefined')module.exports={LIB,parseWorkout,money,newSess,newEx,step,skipExercise,finishSet,setsIn,matchLib};
+if(typeof module!='undefined')module.exports={LIB,clamp,parseWorkout,money,newSess,newEx,step,skipExercise,finishSet,setsIn,matchLib};
